@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://avajevinqdu.github.io/pc-ssl-jiuyou-com/sitemap.xml

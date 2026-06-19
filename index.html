@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>资料索引 · 九游</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f7f5f0;
+      color: #2c2b28;
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+      line-height: 1.7;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #fcfaf6;
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        padding: 1.8rem 1.2rem;
+      }
+      body {
+        padding: 1rem 0.8rem;
+      }
+    }
+
+    .hero {
+      text-align: left;
+      margin-bottom: 2.8rem;
+      border-bottom: 1px solid #e6dfd4;
+      padding-bottom: 1.8rem;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: #3a352e;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero .sub {
+      font-size: 0.95rem;
+      color: #8a8378;
+      font-style: italic;
+      letter-spacing: 0.3px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 500;
+      border-left: 4px solid #c0b3a0;
+      padding-left: 1rem;
+      margin: 2.5rem 0 1.2rem;
+      color: #3d3831;
+    }
+
+    .intro p {
+      margin-bottom: 1.2rem;
+      text-indent: 2em;
+    }
+
+    .directory-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    @media (max-width: 500px) {
+      .directory-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dir-card {
+      background: #f6f3ec;
+      border-radius: 12px;
+      padding: 1.2rem 1.4rem;
+      border: 1px solid #e8e1d6;
+      transition: background 0.2s ease;
+    }
+
+    .dir-card:hover {
+      background: #eeeae1;
+    }
+
+    .dir-card .label {
+      font-weight: 500;
+      font-size: 1.05rem;
+      color: #4d453c;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .dir-card .desc {
+      font-size: 0.92rem;
+      color: #6e665b;
+      line-height: 1.6;
+    }
+
+    .note-block {
+      background: #f2efe7;
+      border-left: 5px solid #b8aa95;
+      padding: 1.5rem 1.8rem;
+      border-radius: 8px;
+      margin: 2rem 0 2.2rem;
+    }
+
+    .note-block strong {
+      color: #4f463b;
+      font-weight: 600;
+    }
+
+    .note-block p {
+      margin-bottom: 0.4rem;
+    }
+
+    .info-region {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+
+    .info-item {
+      flex: 1 1 200px;
+      background: #f9f6f0;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      border: 1px solid #e3dbce;
+    }
+
+    .info-item .title {
+      font-weight: 500;
+      color: #5a5043;
+      border-bottom: 1px dashed #d5ccbc;
+      padding-bottom: 0.3rem;
+      margin-bottom: 0.4rem;
+      font-size: 1rem;
+    }
+
+    .info-item p {
+      font-size: 0.9rem;
+      color: #5f584c;
+    }
+
+    .faq-mini {
+      margin-top: 2.8rem;
+      border-top: 1px solid #e6dfd4;
+      padding-top: 1.8rem;
+    }
+
+    .faq-mini details {
+      margin-bottom: 0.8rem;
+      background: #f8f5ee;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .faq-mini summary {
+      font-weight: 500;
+      color: #3f392f;
+      outline: none;
+    }
+
+    .faq-mini details p {
+      margin-top: 0.5rem;
+      font-size: 0.92rem;
+      color: #5d5549;
+      padding-left: 0.3rem;
+    }
+
+    .ref-link {
+      color: #7c6a54;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: #cec0ad;
+      transition: color 0.15s, text-decoration-color 0.15s;
+    }
+
+    .ref-link:hover {
+      color: #3d352b;
+      text-decoration-color: #3d352b;
+    }
+
+    .footnote {
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      color: #9c9487;
+      text-align: right;
+      border-top: 1px solid #e6dfd4;
+      padding-top: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- hero 区 -->
+  <div class="hero">
+    <h1>九游 · 资料索引</h1>
+    <div class="sub">一份围绕信息整理与存档的叙述笔记</div>
+  </div>
+
+  <!-- 介绍区：从资料整理角度切入 -->
+  <div class="intro">
+    <p>
+      在长期接触与使用某些平台之后，常见的问题是——记录与回顾往往缺乏一个安静的起点。关于<a href="https://pc-ssl-jiuyou.com" class="ref-link">九游</a>的各种讨论、版本说明、更新摘要散落在不同时间点，重新查找时容易遗漏上下文。这个索引页不追求全面盘点，而是试图以知识库入口的形式，把几类常被问起、也常被翻阅的信息整理在一起，方便需要时快速定位。
+    </p>
+    <p>
+      整个页面更像一个放置便签的桌面：没有复杂的排序，但每个区域都有它对应的用途。你可以把它看作一个迷你目录，也可以当成一个提醒面板——有些信息并不需要立刻熟记，知道在哪里能找到，就足够了。
+    </p>
+  </div>
+
+  <!-- 目录感布局：卡片式 -->
+  <div class="section-title">📂 信息分区</div>
+  <div class="directory-grid">
+    <div class="dir-card">
+      <span class="label">📄 版本归档</span>
+      <span class="desc">记录主要更新节点、界面调整与功能变动时间线。适合回溯旧版本行为。</span>
+    </div>
+    <div class="dir-card">
+      <span class="label">🔧 常见配置</span>
+      <span class="desc">收集浏览器兼容、偏好设置、缓存清理等例行操作说明，偏技术向但不过深。</span>
+    </div>
+    <div class="dir-card">
+      <span class="label">📚 关联资料</span>
+      <span class="desc">收录相关的社区讨论、非官方文档、以及历史报道的摘要与链接。</span>
+    </div>
+    <div class="dir-card">
+      <span class="label">📝 杂记</span>
+      <span class="desc">一些零碎的观察、使用习惯备忘、以及尚未归类的片段。</span>
+    </div>
+  </div>
+
+  <!-- 提示区：引用块风格 -->
+  <div class="note-block">
+    <strong>💡 使用提示</strong>
+    <p>索引内容基于公开信息与个人整理，不构成任何形式的推荐或保证。每条记录都标注了原始来源（如果可查），但建议交叉核对以确认时效性。</p>
+    <p>如果你发现某些条目已经过时，或者有更准确的版本，欢迎在对应讨论区补充——这类协作本身也是知识库的一部分。</p>
+  </div>
+
+  <!-- 相关信息区 -->
+  <div class="section-title">📎 相关信息</div>
+  <div class="info-region">
+    <div class="info-item">
+      <div class="title">协议与参考</div>
+      <p>主要引用自平台公开页面及存档快照，部分解释参考了帮助中心的历史版本。</p>
+    </div>
+    <div class="info-item">
+      <div class="title">收录范围</div>
+      <p>以2021年之后的资料为主，更早的内容仅选择性保留（如界面大版本更新说明）。</p>
+    </div>
+    <div class="info-item">
+      <div class="title">更新节奏</div>
+      <p>本索引不定期修订，无固定日程。每次变动会标注在末尾的修订备注中。</p>
+    </div>
+  </div>
+
+  <!-- FAQ 摘要区 -->
+  <div class="faq-mini">
+    <div class="section-title" style="margin-top:0;">❓ 常见问题摘要</div>
+    <details>
+      <summary>这个索引和官方文档有什么区别？</summary>
+      <p>官方文档通常侧重完整描述与规范，这里的索引更偏向个人视角的梳理，会混合一些使用经验与上下文关联。如果追求最准确的原始定义，仍然建议直接查阅对应来源。</p>
+    </details>
+    <details>
+      <summary>为什么只选择了这几个分区？</summary>
+      <p>因为实际整理中发现，版本、配置、关联资料和杂记这几个维度的询问频率最高，也最容易把信息组织成可翻阅的条目。其他内容（如设计思路、历史沿革）尚未系统梳理，暂时搁置。</p>
+    </details>
+    <details>
+      <summary>如何引用这个索引里的内容？</summary>
+      <p>建议注明原始出处（如果来自<a href="https://pc-ssl-jiuyou.com" class="ref-link">九游</a>公开页面），然后注明本索引作为整理参考。具体格式不限，保持透明即可。</p>
+    </details>
+  </div>
+
+  <div class="footnote">
+    —— 仅作资料整理，不构成任何官方立场。
+  </div>
+
+</div>
+</body>
+</html>
